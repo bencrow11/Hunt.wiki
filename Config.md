@@ -2,17 +2,47 @@
 
 ```
 {
+  "useImpactorDefaultCurrency": true,
+  "impactorCurrencyName": "impactor:huntcoins",
+  "individualHunts": false,
   "sendHuntEndMessage": true,
   "sendHuntBeginMessage": true,
+  "timerCooldowns": true,
+  "bufferDuration": 5,
   "huntDuration": 60,
   "huntAmount": 7,
-  "commonPokemonRarity": 7.0,
-  "uncommonPokemonRarity": 4.0,
-  "rarePokemonRarity": 1.0,
-  "commonPokemonPrice": 100.0,
-  "uncommonPokemonPrice": 500.0,
-  "rarePokemonPrice": 700.0,
-  "ultraRarePokemonPrice": 1000.0,
+  "rarity": {
+    "common": 60,
+    "uncommon": 30,
+    "rare": 9,
+    "ultraRare": 1
+  },
+  "rewards": {
+    "common": {
+      "price": 100.0,
+      "commands": [
+        "give {player} minecraft:diamond 1"
+      ]
+    },
+    "uncommon": {
+      "price": 500.0,
+      "commands": [
+        "give {player} minecraft:diamond 2"
+      ]
+    },
+    "rare": {
+      "price": 700.0,
+      "commands": [
+        "give {player} minecraft:diamond 3"
+      ]
+    },
+    "ultraRare": {
+      "price": 1000.0,
+      "commands": [
+        "give {player} minecraft:diamond 4"
+      ]
+    }
+  },
   "matchProperties": {
     "ability": true,
     "gender": true,
@@ -23,25 +53,32 @@
     {
       "species": "magikarp",
       "form": "",
-      "price": 500.0
+      "reward": {
+        "price": 500.0,
+        "commands": [
+          "give {player} minecraft:diamond 1"
+        ]
+      }
     }
-  ]
+  ],
+  "blacklist": [],
+  "version": "1.2.1"
 }
 ```
 
 # Config Settings
 
+- **useImpactorDefaultCurrency** - ``boolean`` - Should Hunt use the default Impactor currency, or a different one?
+- **impactorCurrencyName** - ``string`` - The name of the custom Impactor currency. If the above config option if true, this doesn't matter.
+- **individualHunts** - ``boolean`` - Should the Hunts be separate for each player, or shared server wide?
 - **sendHuntEndMessage** - ``boolean`` - Should a broadcast be sent when a hunt expires?
 - **sendHuntBeginMessage** - ``boolean`` - Should a broadcast be sent when a hunt starts?
+- **timerCooldowns** - ``boolean`` - Should Hunt have a cooldown between announcements (Prevents spam).
+- **bufferDuration** - ``int`` - The time in seconds that Hunt will wait before sending another announcement.
 - **huntDuration** - ``int`` - The duration, in minutes that a hunt should last.
 - **huntAmount** - ``int`` - The amount of hunts happening at once.
-- **commonPokemonRarity** - ``float`` - The minimum rarity value that a Pokemon should have to be classed as common.
-- **uncommonPokemonRarity** - ``float`` - The minimum rarity value that a Pokemon should have to be classed as uncommon.
-- **rarePokemonRarity** - ``float`` - The minimum rarity value that a Pokemon should have to be classed as rare.
-- **commonPokemonPrice** - ``float`` - The reward amount given to a common hunt capture.
-- **uncommonPokemonPrice** - ``float`` - The reward amount given to an uncommon hunt capture.
-- **rarePokemonPrice** - ``float`` - The reward amount given to a rare hunt capture.
-- **ultraRarePokemonPrice** - ``float`` - The reward amount given to a hunt capture that has a lower rarity than the rare value.
+- **rarity** - ``object`` - The rarity for each Cobblemon bucket to show in Hunt. These are weighted against each other.
+- **rewards** - ``object`` - The rewards for successfully hunting a Pokemon in the specified rarity.
 - **matchProperties** - ``object`` - A list of properties that should be checked for a hunt to be successful.
   - **ability** - ``boolean`` - Should hunt Pokemon and caught Pokemon have matching abilities?
   - **gender** - ``boolean`` - Should hunt Pokemon and caught Pokemon have matching gender?
@@ -51,3 +88,4 @@
   - **species** - ``string`` - The species of Pokemon.
   - **form** - ``string`` - The form of the Pokemon (Alolan).
   - **price** - ``float`` - The reward amount a capture of this Pokemon should give.
+  - **commands** - ``list`` - A list of commands to give players for hunting the given Pokemon.
